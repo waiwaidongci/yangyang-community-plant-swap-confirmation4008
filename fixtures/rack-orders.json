@@ -1,0 +1,157 @@
+[
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 1, "pots": 4, "at": 10},
+    "expect": {"sequence": 1, "demand": [4, 0, 0, 0, 0, 0]}
+  },
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 2, "pots": 1, "at": 20},
+    "expect": {"sequence": 2, "demand": [4, 1, 0, 0, 0, 0]}
+  },
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 3, "pots": 2, "at": 30},
+    "expect": {"sequence": 3, "demand": [4, 1, 2, 0, 0, 0]}
+  },
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 4, "pots": 1, "at": 40},
+    "expect": {"sequence": 4, "demand": [4, 1, 2, 1, 0, 0]}
+  },
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 5, "pots": 6, "at": 50},
+    "expect": {"sequence": 5, "demand": [4, 1, 2, 1, 6, 0]}
+  },
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 6, "pots": 1, "at": 60},
+    "expect": {"sequence": 6, "demand": [4, 1, 2, 1, 6, 1]}
+  },
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 6, "pots": 1, "at": 70},
+    "expect": {"sequence": 7, "demand": [4, 1, 2, 1, 6, 1]}
+  },
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 2, "pots": 1, "at": 80},
+    "expect": {"sequence": 8, "demand": [4, 1, 2, 1, 6, 1]}
+  },
+  {
+    "action": "recent-slot-reports",
+    "data": {"scope": "river-stall-2026-12-09", "limit": 3},
+    "expect": {
+      "records": [
+        {"sequence": 8, "slot": 2, "pots": 1, "at": 80},
+        {"sequence": 7, "slot": 6, "pots": 1, "at": 70},
+        {"sequence": 6, "slot": 6, "pots": 1, "at": 60}
+      ],
+      "demand": [4, 1, 2, 1, 6, 1]
+    }
+  },
+  {
+    "action": "set-rack-policy",
+    "data": {"scope": "river-stall-2026-12-09", "priority": "waste"},
+    "expect": {"priority": "waste"}
+  },
+  {
+    "action": "rack-plan-preview",
+    "data": {"scope": "river-stall-2026-12-09"},
+    "expect": {"priority": "waste", "cost": 18, "max_waste": 1}
+  },
+  {
+    "action": "set-rack-policy",
+    "data": {"scope": "river-stall-2026-12-09", "priority": "cost"},
+    "expect": {"priority": "cost"}
+  },
+  {
+    "action": "rack-plan-preview",
+    "data": {"scope": "river-stall-2026-12-09"},
+    "expect": {
+      "priority": "cost",
+      "cost": 18,
+      "max_waste": 1,
+      "segments": [
+        {"from": 1, "to": 1, "cells": 2},
+        {"from": 1, "to": 6, "cells": 2},
+        {"from": 5, "to": 5, "cells": 4}
+      ]
+    }
+  },
+  {
+    "action": "open-rack-order",
+    "data": {"scope": "river-stall-2026-12-09", "at": 200},
+    "expect": {
+      "order": "rack-000001",
+      "cost": 18,
+      "max_waste": 1,
+      "issued": false,
+      "slots": [
+        {"slot": 1, "stall": 4, "neighbor": 0},
+        {"slot": 2, "stall": 2, "neighbor": 1},
+        {"slot": 3, "stall": 2, "neighbor": 0},
+        {"slot": 4, "stall": 2, "neighbor": 1},
+        {"slot": 5, "stall": 6, "neighbor": 0},
+        {"slot": 6, "stall": 2, "neighbor": 1}
+      ]
+    }
+  },
+  {
+    "action": "report-slot-pots",
+    "data": {"scope": "river-stall-2026-12-09", "slot": 6, "pots": 3, "at": 90},
+    "expect": {"sequence": 9, "demand": [4, 1, 2, 1, 6, 3]}
+  },
+  {
+    "action": "read-rack-order",
+    "data": {"order": "rack-000001"},
+    "expect": {
+      "demand": [4, 1, 2, 1, 6, 1],
+      "segments": [
+        {"from": 1, "to": 1, "cells": 2},
+        {"from": 1, "to": 6, "cells": 2},
+        {"from": 5, "to": 5, "cells": 4}
+      ],
+      "issued": false
+    }
+  },
+  {
+    "action": "rack-plan-preview",
+    "data": {"scope": "river-stall-2026-12-09"},
+    "expect": {
+      "demand": [4, 1, 2, 1, 6, 3],
+      "cost": 20,
+      "max_waste": 1,
+      "segments": [
+        {"from": 1, "to": 1, "cells": 2},
+        {"from": 1, "to": 5, "cells": 2},
+        {"from": 5, "to": 6, "cells": 4}
+      ]
+    }
+  },
+  {
+    "action": "issue-rack-order",
+    "data": {"order": "rack-000001", "at": 300},
+    "expect": {
+      "reused": false,
+      "totals": {"stall": 18, "neighbor": 3, "backup": 1},
+      "slots": [
+        {"slot": 1, "stall": 4, "neighbor": 0, "backup": 0},
+        {"slot": 2, "stall": 2, "neighbor": 1, "backup": 0},
+        {"slot": 3, "stall": 2, "neighbor": 0, "backup": 0},
+        {"slot": 4, "stall": 2, "neighbor": 1, "backup": 0},
+        {"slot": 5, "stall": 6, "neighbor": 0, "backup": 0},
+        {"slot": 6, "stall": 2, "neighbor": 1, "backup": 1}
+      ]
+    }
+  },
+  {
+    "action": "issue-rack-order",
+    "data": {"order": "rack-000001", "at": 300},
+    "expect": {
+      "reused": true,
+      "totals": {"stall": 18, "neighbor": 3, "backup": 1}
+    }
+  }
+]

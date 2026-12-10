@@ -21,3 +21,20 @@
 | 15 | `rank-plant-swap-windows` | `selected` |
 | 16 | `ingest-swap-funnel` | HTTP 409 |
 | 17 | `sample-outcomes` | 业务成功 |
+
+## 档口借架单演示
+
+对新库运行 `python3 -m service --db state/racks.sqlite3 demo --scenario fixtures/rack-orders.json`。演示昨天六刻各刻待领 4、1、2、1、6、1 盆的档口：收摊时又照实报了两次一盆，查最近三条已看不见六盆那一刻；随后查借架结果、开单、迟到订正、发架。
+
+| 步骤 | 动作 | 核对字段或状态 |
+| --- | --- | --- |
+| 1–6 | `report-slot-pots` | `sequence`、`demand` |
+| 7–8 | `report-slot-pots`（照实重报一盆） | `demand` 不变 |
+| 9 | `recent-slot-reports` | 最近三条都是一盆 |
+| 10–13 | `set-rack-policy`、`rack-plan-preview` | `priority`、`cost`、`max_waste` |
+| 14 | `open-rack-order` | `order`、`slots`、`issued` |
+| 15 | `report-slot-pots`（迟到订正第六刻为三盆） | `demand` 更新 |
+| 16 | `read-rack-order` | 单上仍是原 `demand`、`segments` |
+| 17 | `rack-plan-preview` | 按订正后需求重算 |
+| 18 | `issue-rack-order` | `totals.backup` 为实际缺口 |
+| 19 | `issue-rack-order`（重试） | `reused`，不重复出架 |

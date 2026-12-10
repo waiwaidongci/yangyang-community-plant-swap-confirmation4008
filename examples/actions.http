@@ -157,3 +157,82 @@ Content-Type: application/json
   "from": 1800,
   "until": 4300
 }
+
+###
+
+# 8. Report pending pots for one stall slot. Expected HTTP 200
+POST {{base}}/v1/actions/report-slot-pots
+Content-Type: application/json
+
+{
+  "scope": "river-stall-2026-12-09",
+  "slot": 5,
+  "pots": 6,
+  "at": 50
+}
+
+###
+
+# 9. Read the three most recent reports. Expected HTTP 200
+POST {{base}}/v1/actions/recent-slot-reports
+Content-Type: application/json
+
+{
+  "scope": "river-stall-2026-12-09",
+  "limit": 3
+}
+
+###
+
+# 10. Preview the rack borrowing plan. Expected HTTP 200
+POST {{base}}/v1/actions/rack-plan-preview
+Content-Type: application/json
+
+{
+  "scope": "river-stall-2026-12-09"
+}
+
+###
+
+# 11. Choose which objective the rack manager weighs first. Expected HTTP 200
+POST {{base}}/v1/actions/set-rack-policy
+Content-Type: application/json
+
+{
+  "scope": "river-stall-2026-12-09",
+  "priority": "waste"
+}
+
+###
+
+# 12. Open an immutable rack order. Expected HTTP 200
+POST {{base}}/v1/actions/open-rack-order
+Content-Type: application/json
+Idempotency-Key: open-river-stall-1
+
+{
+  "scope": "river-stall-2026-12-09",
+  "at": 200
+}
+
+###
+
+# 13. Read the promised slots and cells by order id. Expected HTTP 200
+POST {{base}}/v1/actions/read-rack-order
+Content-Type: application/json
+
+{
+  "order": "rack-000001"
+}
+
+###
+
+# 14. Issue racks; retrying the same order never issues twice. Expected HTTP 200
+POST {{base}}/v1/actions/issue-rack-order
+Content-Type: application/json
+Idempotency-Key: issue-rack-000001
+
+{
+  "order": "rack-000001",
+  "at": 300
+}
